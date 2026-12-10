@@ -230,3 +230,14 @@ def depense_plus_elevee(depenses):
         return None
 
     return max(depenses, key=lambda depense: depense["montant"])
+
+def total_par_categorie(depenses):
+    totaux = {}
+
+    for depense in depenses:
+        categorie = depense["categorie"]
+        montant = depense["montant"]
+
+        totaux[categorie] = totaux.get(categorie, 0) + montant
+
+    return totaux
