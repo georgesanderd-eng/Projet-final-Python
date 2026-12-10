@@ -93,3 +93,40 @@ def afficher_utilisateur(utilisateur):
     print("Âge :", utilisateur["age"])
     print("Courriel :", utilisateur["courriel"])
 
+
+def modifier_utilisateur(utilisateur):
+    if not utilisateur:
+        print("Aucun profil à modifier.")
+        return utilisateur
+
+    print("\n--- MODIFICATION DU PROFIL ---")
+    print("Laissez vide pour conserver l'ancienne valeur.")
+
+    prenom = input("Nouveau prénom : ")
+    nom = input("Nouveau nom : ")
+    age = input("Nouvel âge : ")
+    courriel = input("Nouveau courriel : ")
+
+    if prenom:
+        utilisateur["prenom"] = prenom
+
+    if nom:
+        utilisateur["nom"] = nom
+
+    if age:
+        try:
+            nouvel_age = int(age)
+            if nouvel_age > 0:
+                utilisateur["age"] = nouvel_age
+            else:
+                print("Âge invalide.")
+        except ValueError:
+            print("Âge invalide.")
+
+    if courriel:
+        utilisateur["courriel"] = courriel
+
+    print("Profil modifié avec succès.")
+
+    return utilisateur
+
