@@ -241,3 +241,27 @@ def total_par_categorie(depenses):
         totaux[categorie] = totaux.get(categorie, 0) + montant
 
     return totaux
+
+def afficher_statistiques(depenses):
+    if not depenses:
+        print("Aucune dépense enregistrée.")
+        return
+
+    print("\n===== STATISTIQUES =====")
+
+    print(f"Total : {calculer_total(depenses):.2f} $")
+    print(f"Moyenne : {calculer_moyenne(depenses):.2f} $")
+
+    plus_elevee = depense_plus_elevee(depenses)
+
+    print(
+        f"Dépense la plus élevée : "
+        f"{plus_elevee['montant']:.2f} $"
+    )
+
+    print("\nTotaux par catégorie :")
+
+    totaux = total_par_categorie(depenses)
+
+    for categorie, montant in totaux.items():
+        print(f"{categorie} : {montant:.2f} $")
