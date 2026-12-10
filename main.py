@@ -1,7 +1,8 @@
-from utilisateur import saisir_utilisateur, afficher_utilisateur
+from depenses import ajouter_depense
 
-utilisateur = {}
+depenses = []
 
-saisir_utilisateur(utilisateur)
+ajouter_depense(depenses)
 
-afficher_utilisateur(utilisateur)
+print("\nListe des dépenses :")
+print(depenses)
