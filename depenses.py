@@ -158,3 +158,50 @@ def filtrer_par_categorie(depenses, categorie):
             depenses_trouvees.append(depense)
 
     return depenses_trouvees
+
+
+from datetime import datetime
+
+
+def filtrer_par_periode(depenses, date_debut, date_fin):
+    try:
+        debut = datetime.strptime(date_debut, "%Y-%m-%d").date()
+        fin = datetime.strptime(date_fin, "%Y-%m-%d").date()
+
+        if debut > fin:
+            print("Erreur : la date de début doit précéder la date de fin.")
+            return []
+
+    except ValueError:
+        print("Erreur : format de date invalide. Utilise AAAA-MM-JJ.")
+        return []
+
+    depenses_trouvees = []
+
+    for depense in depenses:
+        date_depense = datetime.strptime(
+            depense["date"], "%Y-%m-%d"
+        ).date()
+
+        if debut <= date_depense <= fin:
+            depenses_trouvees.append(depense)
+
+    return depenses_trouvees
+
+
+def filtrer_par_montant(depenses, montant_min, montant_max):
+    if montant_min < 0 or montant_max < 0:
+        print("Erreur : les montants ne peuvent pas être négatifs.")
+        return []
+
+    if montant_min > montant_max:
+        print("Erreur : le montant minimum dépasse le maximum.")
+        return []
+
+    depenses_trouvees = []
+
+    for depense in depenses:
+        if montant_min <= depense["montant"] <= montant_max:
+            depenses_trouvees.append(depense)
+
+    return depenses_trouvees
