@@ -214,3 +214,13 @@ def calculer_total(depenses):
         total += depense["montant"]
 
     return total
+
+
+def calculer_moyenne(depenses):
+    if not depenses:
+        return 0
+
+    total = calculer_total(depenses)
+    moyenne = total / len(depenses)
+
+    return moyenne
