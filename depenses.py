@@ -114,3 +114,19 @@ def modifier_depense(depenses, numero):
     print("Dépense modifiée avec succès !")
 
     return depenses
+
+
+def afficher_depenses(depenses):
+    if not depenses:
+        print("Aucune dépense enregistrée.")
+        return
+
+    print("\n========== LISTE DES DÉPENSES ==========")
+
+    for depense in depenses:
+        print(f"\nNuméro : {depense['numero']}")
+        print(f"Montant : {depense['montant']:.2f} $")
+        print(f"Catégorie : {depense['categorie']}")
+        print(f"Date : {depense['date']}")
+        print(f"Description : {depense['description']}")
+        print("----------------------------------------")
