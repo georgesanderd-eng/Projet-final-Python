@@ -138,3 +138,23 @@ def rechercher_depense(depenses, numero):
             return index
 
     return -1
+
+def filtrer_par_categorie(depenses, categorie):
+    depenses_trouvees = []
+
+    for depense in depenses:
+        if depense["categorie"].lower() == categorie.lower():
+            depenses_trouvees.append(depense)
+
+    return depenses_trouvees
+
+
+
+def filtrer_par_categorie(depenses, categorie):
+    depenses_trouvees = []
+
+    for depense in depenses:
+        if depense["categorie"].lower() == categorie.lower():
+            depenses_trouvees.append(depense)
+
+    return depenses_trouvees
