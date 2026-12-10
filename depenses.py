@@ -130,3 +130,11 @@ def afficher_depenses(depenses):
         print(f"Date : {depense['date']}")
         print(f"Description : {depense['description']}")
         print("----------------------------------------")
+
+
+def rechercher_depense(depenses, numero):
+    for index, depense in enumerate(depenses):
+        if depense["numero"] == numero:
+            return index
+
+    return -1
