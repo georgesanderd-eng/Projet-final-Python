@@ -224,3 +224,9 @@ def calculer_moyenne(depenses):
     moyenne = total / len(depenses)
 
     return moyenne
+
+def depense_plus_elevee(depenses):
+    if not depenses:
+        return None
+
+    return max(depenses, key=lambda depense: depense["montant"])
