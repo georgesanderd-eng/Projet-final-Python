@@ -32,3 +32,85 @@ def ajouter_depense(depenses):
 
     print("Dépense ajoutée avec succès !")
     return depenses
+
+
+from datetime import datetime
+
+
+def modifier_depense(depenses, numero):
+    if not depenses:
+        print("Aucune dépense enregistrée.")
+        return depenses
+
+    depense_trouvee = None
+
+    for depense in depenses:
+        if depense["numero"] == numero:
+            depense_trouvee = depense
+            break
+
+    if depense_trouvee is None:
+        print("Aucune dépense ne possède ce numéro.")
+        return depenses
+
+    print("\nLaisse un champ vide pour conserver sa valeur actuelle.")
+
+    # Modifier le montant
+    while True:
+        nouveau_montant = input(
+            f"Nouveau montant ({depense_trouvee['montant']}) : "
+        ).strip()
+
+        if nouveau_montant == "":
+            break
+
+        try:
+            montant = float(nouveau_montant)
+
+            if montant <= 0:
+                print("Le montant doit être supérieur à zéro.")
+                continue
+
+            depense_trouvee["montant"] = montant
+            break
+
+        except ValueError:
+            print("Erreur : entre un montant numérique valide.")
+
+    # Modifier la catégorie
+    nouvelle_categorie = input(
+        f"Nouvelle catégorie ({depense_trouvee['categorie']}) : "
+    ).strip()
+
+    if nouvelle_categorie:
+        depense_trouvee["categorie"] = nouvelle_categorie
+
+    # Modifier la date
+    while True:
+        nouvelle_date = input(
+            f"Nouvelle date ({depense_trouvee['date']}) "
+            "[AAAA-MM-JJ] : "
+        ).strip()
+
+        if nouvelle_date == "":
+            break
+
+        try:
+            datetime.strptime(nouvelle_date, "%Y-%m-%d")
+            depense_trouvee["date"] = nouvelle_date
+            break
+
+        except ValueError:
+            print("Date invalide. Exemple : 2026-12-10.")
+
+    # Modifier la description
+    nouvelle_description = input(
+        f"Nouvelle description ({depense_trouvee['description']}) : "
+    ).strip()
+
+    if nouvelle_description:
+        depense_trouvee["description"] = nouvelle_description
+
+    print("Dépense modifiée avec succès !")
+
+    return depenses
