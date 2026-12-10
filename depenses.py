@@ -205,3 +205,12 @@ def filtrer_par_montant(depenses, montant_min, montant_max):
             depenses_trouvees.append(depense)
 
     return depenses_trouvees
+
+
+def calculer_total(depenses):
+    total = 0
+
+    for depense in depenses:
+        total += depense["montant"]
+
+    return total
