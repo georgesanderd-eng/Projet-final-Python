@@ -265,3 +265,19 @@ def afficher_statistiques(depenses):
 
     for categorie, montant in totaux.items():
         print(f"{categorie} : {montant:.2f} $")
+
+def supprimer_depense(depenses, numero):
+    """Supprimer une dépense à partir de son numéro."""
+
+    if not depenses:
+        print("Aucune dépense enregistrée.")
+        return depenses
+
+    for index, depense in enumerate(depenses):
+        if depense["numero"] == numero:
+            depenses.pop(index)
+            print("Dépense supprimée avec succès.")
+            return depenses
+
+    print("Aucune dépense ne possède ce numéro.")
+    return depenses
