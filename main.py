@@ -1,9 +1,7 @@
-
-from utilisateur import saisir_utilisateur
+from utilisateur import saisir_utilisateur, afficher_utilisateur
 
 utilisateur = {}
 
 saisir_utilisateur(utilisateur)
 
-print("\nInformations enregistrées :")
-print(utilisateur)
+afficher_utilisateur(utilisateur)

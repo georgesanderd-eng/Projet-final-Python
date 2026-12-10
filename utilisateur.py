@@ -80,3 +80,16 @@ def modifier_utilisateur(utilisateur):
     print("Profil modifié avec succès.")
 
     return utilisateur
+
+def afficher_utilisateur(utilisateur):
+    print("\n--- PROFIL UTILISATEUR ---")
+
+    if not utilisateur:
+        print("Aucun profil enregistré.")
+        return
+
+    print("Prénom :", utilisateur["prenom"])
+    print("Nom :", utilisateur["nom"])
+    print("Âge :", utilisateur["age"])
+    print("Courriel :", utilisateur["courriel"])
+
