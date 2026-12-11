@@ -1,0 +1,24 @@
+{
+    "utilisateur": {
+        "prenom": "Georges",
+        "nom": "Dossou",
+        "age": 20,
+        "courriel": "georges@example.com"
+    },
+    "depenses": [
+        {
+            "numero": 1,
+            "montant": 25.5,
+            "categorie": "Alimentation",
+            "date": "2026-12-10",
+            "description": "Achat de nourriture"
+        },
+        {
+            "numero": 2,
+            "montant": 40.0,
+            "categorie": "Transport",
+            "date": "2026-12-10",
+            "description": "Transport en commun"
+        }
+    ]
+}

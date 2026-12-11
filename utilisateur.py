@@ -20,7 +20,12 @@ def saisir_utilisateur(utilisateur):
         except ValueError:
             print("Veuillez entrer un nombre entier.")
 
-    utilisateur["courriel"] = input("Courriel : ")
+    while True:
+        courriel = input("Courriel : ")
+
+        if courriel:
+            utilisateur["courriel"] = courriel
+        print("Adresse courriel invalide. Réessayez.")
 
     print("Informations enregistrées.")
     return utilisateur
@@ -75,6 +80,10 @@ def modifier_utilisateur(utilisateur):
             print("Âge invalide.")
 
     if courriel:
+        while not courriel_valide(courriel):
+            print("Adresse courriel invalide.")
+            courriel = input("Entrez un courriel valide : ")
+
         utilisateur["courriel"] = courriel
 
     print("Profil modifié avec succès.")
@@ -124,9 +133,20 @@ def modifier_utilisateur(utilisateur):
             print("Âge invalide.")
 
     if courriel:
-        utilisateur["courriel"] = courriel
+        if courriel_valide(courriel):
+            utilisateur["courriel"] = courriel
+            print("Courriel modifié avec succès.")
+        else:
+            print("Adresse invalide. Utilisez une adresse se terminant par @gmail.com.")
 
     print("Profil modifié avec succès.")
 
     return utilisateur
 
+def courriel_valide(courriel):
+    return (
+        courriel == courriel.strip()
+        and courriel.endswith("@gmail.com")
+        and len(courriel) > len("@gmail.com")
+        and " " not in courriel
+    )

@@ -1,4 +1,4 @@
-
+from datetime import datetime
 def ajouter_depense(depenses):
     print("\n--- AJOUT D'UNE DÉPENSE ---")
 
@@ -17,7 +17,13 @@ def ajouter_depense(depenses):
             print("Veuillez entrer un montant valide.")
 
     categorie = input("Catégorie : ").strip()
-    date = input("Date (AAAA-MM-JJ) : ").strip()
+    while True:
+        date = input("Date (AAAA-MM-JJ) : ")
+        try:
+            datetime.strptime(date, "%Y-%m-%d")
+            break
+        except ValueError:
+         print("Date invalide. Utilisez une date réelle au format AAAA-MM-JJ.")
     description = input("Description : ").strip()
 
     nouvelle_depense = {
@@ -32,10 +38,6 @@ def ajouter_depense(depenses):
 
     print("Dépense ajoutée avec succès !")
     return depenses
-
-
-from datetime import datetime
-
 
 def modifier_depense(depenses, numero):
     if not depenses:

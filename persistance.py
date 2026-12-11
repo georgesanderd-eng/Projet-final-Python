@@ -21,9 +21,17 @@ def charger_donnees():
         with open("donnees.json", "r", encoding="utf-8") as fichier:
             donnees = json.load(fichier)
 
+        if not isinstance(donnees, dict):
+            raise ValueError("Format de sauvegarde invalide.")
+
         utilisateur = donnees.get("utilisateur", {})
         depenses = donnees.get("depenses", [])
 
+        if not isinstance(utilisateur, dict):
+            utilisateur = {}
+
+        if not isinstance(depenses, list):
+            depenses = []
         return utilisateur, depenses
 
     except FileNotFoundError:
@@ -31,5 +39,8 @@ def charger_donnees():
         return {}, []
 
     except (json.JSONDecodeError, OSError):
+        print("Erreur lors du chargement des données.")
+        return {}, []
+    except (json.JSONDecodeError, OSError, ValueError):
         print("Erreur lors du chargement des données.")
         return {}, []
